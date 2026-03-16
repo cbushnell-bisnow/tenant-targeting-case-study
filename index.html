@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bisnow Case Study: Landlord X Tenant Targeting</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: letter; margin: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* === HEADER === */
+  .header {
+    background: #1a1a1a;
+    padding: 28px 40px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-left h1 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #F5831F;
+    margin-bottom: 4px;
+  }
+  .header-left h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .header-right .logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #F5831F;
+  }
+  .header-right .sub {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* === ORANGE ACCENT BAR === */
+  .accent-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #F5831F 0%, #F5831F 40%, #1a1a1a 100%);
+  }
+
+  /* === CHALLENGE / SOLUTION / RESULTS STRIP === */
+  .strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    background: #fafafa;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .strip-item {
+    padding: 18px 24px 16px;
+    border-right: 1px solid #e5e5e5;
+  }
+  .strip-item:last-child { border-right: none; }
+  .strip-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F5831F;
+    margin-bottom: 6px;
+  }
+  .strip-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  /* === MAIN CONTENT === */
+  .content {
+    padding: 22px 40px 0;
+  }
+
+  /* Section headers */
+  .section-header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #F5831F;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #F5831F;
+    display: inline-block;
+  }
+
+  /* === HOW IT WORKS: 3-LAYER === */
+  .layers {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .layer-card {
+    background: #fafafa;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    padding: 14px 14px 12px;
+    position: relative;
+  }
+  .layer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 6px 6px 0 0;
+  }
+  .layer-card:nth-child(1)::before { background: #F5831F; }
+  .layer-card:nth-child(2)::before { background: #1a1a1a; }
+  .layer-card:nth-child(3)::before { background: #F5831F; }
+
+  .layer-number {
+    font-size: 9px;
+    font-weight: 700;
+    color: #999;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .layer-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .layer-desc {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #555;
+  }
+
+  /* === MULTI-CHANNEL ACTIVATION === */
+  .channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .channel {
+    text-align: center;
+    padding: 14px 10px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    color: #fff;
+  }
+  .channel-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .channel-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: #F5831F;
+  }
+  .channel-detail {
+    font-size: 10px;
+    color: #ccc;
+    line-height: 1.45;
+  }
+
+  /* === RESULTS: KPI STRIP === */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    text-align: center;
+    padding: 14px 8px;
+    background: #fafafa;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+  }
+  .kpi-number {
+    font-size: 26px;
+    font-weight: 800;
+    color: #F5831F;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #666;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* === PROOF POINT === */
+  .proof {
+    background: #1a1a1a;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .proof-quote {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.55;
+    font-style: italic;
+  }
+  .proof-quote .highlight {
+    color: #F5831F;
+    font-weight: 700;
+    font-style: normal;
+  }
+  .proof-attr {
+    font-size: 10px;
+    color: #999;
+    margin-top: 8px;
+  }
+
+  /* === PORTFOLIO STRIP === */
+  .portfolio-strip {
+    display: flex;
+    gap: 0;
+    margin-bottom: 18px;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .portfolio-item {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid #e8e8e8;
+    background: #fafafa;
+  }
+  .portfolio-item:last-child { border-right: none; }
+  .portfolio-name {
+    font-size: 9px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.25;
+  }
+  .portfolio-sub {
+    font-size: 8px;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    background: #1a1a1a;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  .footer-left {
+    font-size: 9px;
+    color: #999;
+  }
+  .footer-left a {
+    color: #F5831F;
+    text-decoration: none;
+  }
+  .footer-right {
+    font-size: 9px;
+    color: #666;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Case Study</h1>
+      <h2>How Landlord X Uses Bisnow to Identify<br>and Activate Qualified Tenants</h2>
+    </div>
+    <div class="header-right">
+      <div class="logo">BISNOW</div>
+      <div class="sub">Tenant Targeting Platform</div>
+    </div>
+  </div>
+  <div class="accent-bar"></div>
+
+  <!-- CHALLENGE / SOLUTION / RESULTS STRIP -->
+  <div class="strip">
+    <div class="strip-item">
+      <div class="strip-label">The Challenge</div>
+      <div class="strip-text">Landlord X needed to fill large-block vacancies across six Manhattan office properties. Traditional brokerage alone wasn't generating enough qualified conversations. The leasing team needed a way to identify, reach, and stay in front of the tenants most likely to sign.</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-label">The Solution</div>
+      <div class="strip-text">Bisnow built a data-driven multi-channel campaign: a proprietary targeting model to identify qualified tenants, programmatic ads to reach decision-makers wherever they browse, Morning Brief takeovers for market-wide awareness, and hosted events to activate in-person engagement.</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-label">The Result</div>
+      <div class="strip-text">Bisnow's targeting model independently identified tenants who were already in active lease negotiations with Landlord X, including a top-10 AmLaw firm that signed a major lease. The model validated the leasing team's pipeline and surfaced net-new prospects they hadn't considered.</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HOW IT WORKS -->
+    <div class="section-header">How the Targeting Model Works</div>
+    <div class="layers">
+      <div class="layer-card">
+        <div class="layer-number">Layer 1</div>
+        <div class="layer-title">Audience Intelligence</div>
+        <div class="layer-desc">Bisnow's proprietary CRE database filtered by industry, headcount, NYC presence, and decision-maker titles (CRE, C-suite, HR/People, Office Mgmt) to build a qualified universe per property.</div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-number">Layer 2</div>
+        <div class="layer-title">Intent Qualification</div>
+        <div class="layer-desc">Third-party intent signals identify companies actively researching office relocation, expansion, or leasing topics online. Surge scoring prioritizes firms showing above-baseline activity.</div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-number">Layer 3</div>
+        <div class="layer-title">Market Intelligence</div>
+        <div class="layer-desc">Lease expirations, displacement events, funding rounds, RTO mandates, and competitive building analysis layered in. Companies scored and mapped to the best-fit property.</div>
+      </div>
+    </div>
+
+    <!-- MULTI-CHANNEL ACTIVATION -->
+    <div class="section-header">Multi-Channel Activation</div>
+    <div class="channels">
+      <div class="channel">
+        <div class="channel-icon">&#9678;</div>
+        <div class="channel-name">Programmatic Ads</div>
+        <div class="channel-detail">Targeted display ads served to qualified decision-makers across the open internet. Property-specific creative. Clicks tracked and tiered by engagement level.</div>
+      </div>
+      <div class="channel">
+        <div class="channel-icon">&#9993;</div>
+        <div class="channel-name">Morning Brief Takeovers</div>
+        <div class="channel-detail">Full ad takeover of Bisnow's NYC Morning Brief. Reaches 50K+ CRE professionals daily. Rotating property GIFs drive awareness with the brokerage community.</div>
+      </div>
+      <div class="channel">
+        <div class="channel-icon">&#9733;</div>
+        <div class="channel-name">Hosted Events</div>
+        <div class="channel-detail">Bisnow events hosted on-site at Landlord X properties. Qualified tenants invited to experience the space. Panel content tailored to attract target sectors.</div>
+      </div>
+    </div>
+
+    <!-- RESULTS KPIs -->
+    <div class="section-header">Campaign Performance</div>
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-number">6</div>
+        <div class="kpi-label">Properties<br>Targeted</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-number">57+</div>
+        <div class="kpi-label">Research-Based<br>Targets Identified</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-number">98</div>
+        <div class="kpi-label">Qualified Click<br>Leads Captured</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-number">1.69%</div>
+        <div class="kpi-label">Combined CTR<br>(vs. 0.07% Industry)</div>
+      </div>
+    </div>
+
+    <!-- PROOF POINT -->
+    <div class="proof">
+      <div class="proof-quote">"We presented our target list to Landlord X's head of leasing. He stopped us mid-presentation: <span class="highlight">'You can take TENANT off the list. We're on the goal line to sign them.'</span> We had no prior knowledge of that deal. A second firm on the list also signed shortly after. The model didn't just find plausible tenants. It found the right ones."</div>
+      <div class="proof-attr">-- Chris Bushnell, Bisnow | Landlord X Engagement, Q1 2026</div>
+    </div>
+
+    <!-- PORTFOLIO SUMMARY -->
+    <div class="portfolio-strip">
+      <div class="portfolio-item" style="flex: 2;">
+        <div class="portfolio-name">6 Trophy Office Properties</div>
+        <div class="portfolio-sub">Manhattan Portfolio</div>
+      </div>
+      <div class="portfolio-item" style="flex: 2;">
+        <div class="portfolio-name">Midtown, Plaza District, FiDi, West Chelsea</div>
+        <div class="portfolio-sub">Submarkets Covered</div>
+      </div>
+      <div class="portfolio-item" style="flex: 2;">
+        <div class="portfolio-name">3,000 SF to 550,000 SF</div>
+        <div class="portfolio-sub">Available Block Range</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">BISNOW &nbsp;|&nbsp; bisnow.com &nbsp;|&nbsp; <a href="mailto:chris.bushnell@bisnow.com">chris.bushnell@bisnow.com</a></div>
+    <div class="footer-right">Confidential &nbsp;|&nbsp; March 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
